@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Card Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Game Header -->
+  <div class="header">
+    <h1>Memory Card Game</h1>
+    <div class="controls">
+      <button id="start-btn">Start Game</button>
+      <button id="new-btn">New Game</button>
+      <select id="difficulty">
+        <option value="4">Easy (4x4)</option>
+        <option value="6">Hard (6x6)</option>
+      </select>
+    </div>
+    <div class="stats">
+      <p>⏱️ Time: <span id="timer">0</span> sec</p>
+      <p>🎯 Moves: <span id="moves">0</span></p>
+    </div>
+  </div>
+
+  <!-- Game Board -->
+  <div class="game-board" id="game-board"></div>
+
+  <!-- Win Message Modal -->
+  <div class="modal" id="win-modal">
+    <div class="modal-content">
+      <h2>🎉 Congratulations! You Won The Game 🎉</h2>
+      <div class="buttons">
+        <button id="play-again">Play Again</button>
+        <button id="exit-game">Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sound Effects -->
+  <audio id="flip-sound" src="flipcard-91468.mp3"></audio>
+  <audio id="match-sound" src="thud-sound-effect-405470.mp3"></audio>
+  <audio id="win-sound" src="game-win-36082.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,230 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #1e1e2f, #0f0f1f);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-top: 20px;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+/* Controls and Stats */
+.controls, .stats {
+  margin: 10px 0;
+}
+
+button, select {
+  background-color: #4b4bf7;
+  border: none;
+  color: #fff;
+  padding: 8px 16px;
+  margin: 5px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+button:hover, select:hover {
+  background-color: #7070ff;
+}
+
+/* Game Board */
+.game-board {
+  display: grid;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+  perspective: 1000px; /* For 3D card flip */
+}
+
+/* Card Styles */
+.card {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+  cursor: pointer;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+/* Card Faces */
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  font-size: 2rem;
+}
+
+.card-front {
+  background-color: #2a2a4a;
+  color: #fff;
+}
+
+.card-back {
+  background-color: #f1f1f1;
+  color: #000;
+  transform: rotateY(180deg);
+}
+
+.card.matched .card-back {
+  background-color: #49e68b;
+}
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: #222;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  animation: bounce 1s ease;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/*Responsive Design */
+
+/*Large screens (desktops and laptops) */
+@media (max-width: 1440px) {
+  .card {
+    width: 90px;
+    height: 90px;
+    font-size: 2rem;
+  }
+}
+
+/* Standard laptops */
+@media (max-width: 1024px) {
+  .card {
+    width: 75px;
+    height: 75px;
+    font-size: 1.8rem;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  .controls, .stats {
+    flex-direction: column;
+  }
+}
+
+/* Tablets (portrait) */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+  .card {
+    width: 65px;
+    height: 65px;
+    font-size: 1.6rem;
+  }
+  .header h1 {
+    font-size: 1.6rem;
+  }
+  button, select {
+    padding: 6px 10px;
+    font-size: 0.95rem;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 576px) {
+  .game-board {
+    gap: 8px;
+  }
+  .card {
+    width: 55px;
+    height: 55px;
+    font-size: 1.4rem;
+  }
+  .header h1 {
+    font-size: 1.4rem;
+  }
+  button, select {
+    padding: 5px 10px;
+    font-size: 0.9rem;
+  }
+  .modal-content {
+    width: 90%;
+    padding: 20px;
+  }
+}
+
+/* Small Mobile Devices (<= 400px) */
+@media (max-width: 400px) {
+  .card {
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+  }
+  .header h1 {
+    font-size: 1.2rem;
+  }
+  button, select {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+  }
+}
+
+/* Landscape Mode Fix for Mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  body {
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+  }
+  .header {
+    width: 40%;
+  }
+  .game-board {
+    width: 55%;
+    gap: 6px;
+  }
+  .card {
+    width: 45px;
+    height: 45px;
+  }
+}
